@@ -1,5 +1,7 @@
-# EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
+# EX.NO: 03 – DEVELOP A DJANGO-BASED CRUD APPLICATION
+
 ## Date: 25-11-2026
+
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -19,10 +21,9 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 ## PROGRAM
 
-# EX.NO: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
+### 1. models.py
 
-# 1. models.py
-
+```python
 from django.db import models
 
 class Student(models.Model):
@@ -31,10 +32,11 @@ class Student(models.Model):
 
     def __str__(self):
         return self.name
+```
 
+### 2. views.py
 
-# 2. views.py
-
+```python
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student
 
@@ -78,10 +80,11 @@ def delete_student(request, id):
     student = get_object_or_404(Student, id=id)
     student.delete()
     return redirect('home')
+```
 
+### 3. students/urls.py
 
-# 3. students/urls.py
-
+```python
 from django.urls import path
 from . import views
 
@@ -91,16 +94,17 @@ urlpatterns = [
     path('edit/<int:id>/', views.edit_student, name='edit'),
     path('delete/<int:id>/', views.delete_student, name='delete'),
 ]
+```
 
+### 4. studentmanagement/urls.py
 
-# 4. studentmanagement/urls.py
-
+```python
 from django.urls import path, include
 
 urlpatterns = [
     path('', include('students.urls')),
 ]
-
+```
 
 
 
